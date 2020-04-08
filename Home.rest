@@ -1,7 +1,14 @@
-# django-models-extensions
-## Contains extended fields for Django models
+******************************************
+django-models-extensions
+******************************************
 
-### VirtualFunctionField
+Contains extended fields for Django models
+==========================================
+
+
+
+VirtualFunctionField
+--------------------
 
 
 Creates a virtual field that contains the calculated function for the fields of the current model
@@ -11,28 +18,32 @@ Creates a virtual field that contains the calculated function for the fields of 
 
 Attributes:
 
-**output_field: Django model field**
+:output_field: 
+    < Django model field >
+:function: 
+    < Django queryset function >
 
-**function: Django queryset function**
+Quick example:
 
-
-Example:
+.. code:: python
+    
     
     from django.db import models
     from django.db.models import Value as V
     from django.db.models.functions import Now, Concat, Extract
-
-
+    
+    
     class Employees(models.Model):
     
         first_name = models.CharField(max_length=100)
         last_name = models.CharField(max_length=100)
+        employment_date = models.DateField()
+
         full_name = VirtualFunctionField(
             function=Concat(
                 'first_name', V(' '), 'last_name'),
             output_field=models.CharField()
         )
-        employment_date = models.DateField()
         experience_years = VirtualFunctionField(
             function=Extract(Now(), 'year') - Extract('employment_date', 'year'),
             output_field=models.IntegerField()
@@ -54,3 +65,13 @@ Example:
             cls.objects.filter().delete()
             for i in data:
                 cls.objects.create(**i)
+
+
+    <QuerySet [
+    {'first_name': 'Anna', 'last_name': 'Ross', 'full_name': 'Anna Ross', 
+    'employment_date': datetime.date(2010, 1, 1), 'experience_years': 10}, 
+    {'first_name': 'Allan', 'last_name': 'Butler', 'full_name': 'Allan Butler', 
+    'employment_date': datetime.date(2013, 10, 3), 'experience_years': 7}, 
+    {'first_name': 'Barrett', 'last_name': 'Nash-Williams', 'full_name': 'Barrett Nash-Williams', 
+    'employment_date': datetime.date(2002, 11, 7), 'experience_years': 18}
+    ]>
