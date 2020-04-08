@@ -1,4 +1,4 @@
-# django models-extensions
+# django-models-extensions
 ## Contains extended fields for Django models
 
 ### VirtualFunctionField
