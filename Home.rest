@@ -11,9 +11,9 @@ VirtualFunctionField
 --------------------
 
 
-Creates a virtual field that contains the calculated function for the fields of the current model
-
-**queryset bulk_create for a model with this field - not supported yet!**
+- Creates a virtual field that contains the calculated function for the fields of the current model
+- VirtualFunctionField fields are not included in migrations and are not created in the database
+- **queryset bulk_create for a model with this field - not supported yet!**
 
 
 Attributes:
