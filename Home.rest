@@ -31,6 +31,8 @@ Quick example:
     from django.db import models
     from django.db.models import Value as V
     from django.db.models.functions import Now, Concat, Extract
+
+    from django_models_extensions.models.fields import VirtualFunctionField
     
     
     class Employees(models.Model):
