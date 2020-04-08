@@ -68,6 +68,7 @@ Quick example:
             for i in data:
                 cls.objects.create(**i)
 
+    Employees.objects.all()
 
     <QuerySet [
     {'first_name': 'Anna', 'last_name': 'Ross', 'full_name': 'Anna Ross', 
