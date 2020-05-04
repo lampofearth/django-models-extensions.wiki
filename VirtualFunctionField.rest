@@ -1,1 +1,67 @@
-django-models-extensions
+- Creates a virtual field that contains the calculated function for the fields of the current model
+- VirtualFunctionField fields are not included in migrations and are not created in the database
+- **queryset bulk_create for a model with this field - not supported yet!**
+
+
+Attributes:
+
+:output_field: 
+    < Django model field >
+:function: 
+    < Django queryset function >
+
+Quick example:
+
+.. code:: python
+    
+    
+    from django.db import models
+    from django.db.models import Value as V
+    from django.db.models.functions import Now, Concat, Extract
+
+    from django_models_extensions.models.fields import VirtualFunctionField
+    
+    
+    class Employees(models.Model):
+    
+        first_name = models.CharField(max_length=100)
+        last_name = models.CharField(max_length=100)
+        employment_date = models.DateField()
+
+        full_name = VirtualFunctionField(
+            function=Concat(
+                'first_name', V(' '), 'last_name'),
+            output_field=models.CharField()
+        )
+        experience_years = VirtualFunctionField(
+            function=Extract(Now(), 'year') - Extract('employment_date', 'year'),
+            output_field=models.IntegerField()
+        )
+    
+        @classmethod
+        def init(cls):
+            data = [
+                {'first_name': 'Anna',
+                 'last_name': 'Ross',
+                 'employment_date': '2010-01-01'},
+                {'first_name': 'Allan',
+                 'last_name': 'Butler',
+                 'employment_date': '2013-10-03'},
+                {'first_name': 'Barrett',
+                 'last_name': 'Nash-Williams',
+                 'employment_date': '2002-11-07'},
+            ]
+            cls.objects.filter().delete()
+            for i in data:
+                cls.objects.create(**i)
+
+    Employees.objects.all()
+
+    <QuerySet [
+    {'first_name': 'Anna', 'last_name': 'Ross', 'full_name': 'Anna Ross', 
+    'employment_date': datetime.date(2010, 1, 1), 'experience_years': 10}, 
+    {'first_name': 'Allan', 'last_name': 'Butler', 'full_name': 'Allan Butler', 
+    'employment_date': datetime.date(2013, 10, 3), 'experience_years': 7}, 
+    {'first_name': 'Barrett', 'last_name': 'Nash-Williams', 'full_name': 'Barrett Nash-Williams', 
+    'employment_date': datetime.date(2002, 11, 7), 'experience_years': 18}
+    ]>
