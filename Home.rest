@@ -5,9 +5,9 @@ django-models-extensions
 Contains extended fields for Django models
 ==========================================
 
-VirtualFunctionField
---------------------
+VirtualFunctionField_
 
+.. _VirtualFunctionField: https://github.com/lampofearth/django-models-extensions/wiki/VirtualFunctionField/
 .. code:: python
 
 
