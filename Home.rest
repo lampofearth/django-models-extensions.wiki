@@ -9,3 +9,5 @@ Contains extended fields for Django models
 
 VirtualFunctionField
 --------------------
+.. code:: python
+    from django_models_extensions.models.fields import VirtualFunctionField
