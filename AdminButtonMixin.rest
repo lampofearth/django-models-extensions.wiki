@@ -1,0 +1,159 @@
+admin.py
+-------------------
+
+**AdminButtonMixin.change_list_buttons** -
+list of dictionaries with options for additional buttons on the change list page
+**AdminButtonMixin.change_form_buttons** -
+list of dictionaries with options for additional buttons on the change form page
+
+Keys:
+  :handler:
+    The name of the event handler procedure. If no value is specified, then the
+    handler name is assigned from the value of the required key "name"
+    as name = "Button name" -> heandler set to button_name
+  :name:
+    Button name. The key must always be present in the dictionary.
+    Participates in URL generation
+  :attrs:
+    Attributes for button rendering
+
+**AdminButtonMixin.buttons_url_prefix** -
+Prefix that is used in url generation.
+
+.. code:: python
+
+  ...
+  url_tail = f"{self.buttons_url_prefix}/{_name}"
+  ...
+
+**admin_button_handler(name='')** -
+A decorator that denotes button handlers. To add a new handler, it must be decorated
+
+:name:
+  Name of the handler. This parameter is set if the function name differs
+  from the handler name in 'change_list_buttons' or 'change_form_buttons'
+
+.. code:: python
+
+  from django_models_extensions.contrib.admin_buttons.mixins import \
+      AdminButtonMixin, admin_button_handler
+
+
+  @register(Emp)
+  class EmpAdmin(AdminButtonMixin, admin.ModelAdmin):
+      change_list_buttons = [
+          # set handler and name
+          {'handler': 'csv_generator', 'name': 'to csv'},
+          # set name only
+          {'name': 'clear all'},
+          {'handler': 'create', 'name': 'create all'},
+      ]
+
+      change_form_buttons = [
+          # example with attrs. Set input tag style
+          {'name': 'Back', 'attrs': {'style': 'background: #dfd; color: black'}},
+          {'name': 'Some action'},
+      ]
+
+      list_display = [field.name for field in Emp._meta.get_fields()]
+      search_fields = ['ename', 'job']
+
+      # example with different decorator name and function name
+      @admin_button_handler(name='csv_generator')
+      def csv_gen(self, request):
+          response = HttpResponse(content_type='text/csv')
+          response['Content-Disposition'] = \
+              'attachment; filename="model_list.csv"'
+
+          writer = csv.writer(response)
+          for data in self.model.objects.all().values_list():
+              writer.writerow(data)
+
+          return response
+
+      # example with the handler function name that is equal to the
+      # handler name in exchange_list_buttons
+      @admin_button_handler()
+      def clear_all(self, request):
+          self.model.objects.filter().delete()
+
+          msg = _("All objects have been deleted")
+          self.message_user(request, msg, messages.WARNING)
+          return self.redirect_to_change_list(request)
+
+      # example with the handler function name that is equal to the
+      # handler name in exchange_list_buttons
+      @admin_button_handler()
+      def create(self, request):
+          self.model.init()
+
+          msg = _("Objects were created successfully")
+          self.message_user(request, msg, messages.SUCCESS)
+          return self.redirect_to_change_list(request)
+
+      # example with the handler function name that is equal to the
+      # handler name in change_form_buttons
+      @admin_button_handler()
+      def some_action(self, request, object_id):
+          msg = _("Some actions completed successfully")
+          self.message_user(request, msg, messages.SUCCESS)
+
+          return HttpResponseRedirect(
+              reverse_lazy('admin:' + self.app_name_changeform,
+                           kwargs={'object_id': object_id}))
+
+      # example with the handler function name that is equal to the
+      # handler name in change_form_buttons
+      @admin_button_handler()
+      def back(self, request, object_id):
+          return self.redirect_to_change_list(request)
+
+model.py
+-------------------
+
+.. code:: python
+
+
+  class Emp(models.Model):
+      empno = models.DecimalField(
+          db_column='empno',
+          max_digits=4,
+          decimal_places=0,
+          null=False,
+      )
+      ename = models.CharField(
+          db_column='ename',
+          max_length=10,
+          default=None,
+          null=True,
+      )
+      job = models.CharField(
+          db_column='job',
+          max_length=9,
+          default=None,
+          null=True,
+      )
+
+      class Meta:
+          db_table = 'emp'
+
+      @classmethod
+      def init(cls):
+          data = [
+              {'empno': '7369', 'ename': 'SMITH', 'job': 'CLERK'},
+              {'empno': '7499', 'ename': 'ALLEN', 'job': 'SALESMAN'},
+              {'empno': '7521', 'ename': 'WARD', 'job': 'SALESMAN'},
+              {'empno': '7566', 'ename': 'JONES', 'job': 'MANAGER'},
+              {'empno': '7654', 'ename': 'MARTIN', 'job': 'SALESMAN'},
+              {'empno': '7698', 'ename': 'BLAKE', 'job': 'MANAGER'},
+              {'empno': '7782', 'ename': 'CLARK', 'job': 'MANAGER'},
+              {'empno': '7788', 'ename': 'SCOTT', 'job': 'ANALYST'},
+              {'empno': '7839', 'ename': 'KING', 'job': 'PRESIDENT'},
+              {'empno': '7844', 'ename': 'TURNER', 'job': 'SALESMAN'},
+              {'empno': '7876', 'ename': 'ADAMS', 'job': 'CLERK'},
+              {'empno': '7900', 'ename': 'JAMES', 'job': 'CLERK'},
+              {'empno': '7902', 'ename': 'FORD', 'job': 'ANALYST'},
+              {'empno': '7934', 'ename': 'MILLER', 'job': 'CLERK'},
+          ]
+          cls.objects.filter().delete()
+          cls.objects.bulk_create([cls(**i) for i in data])
