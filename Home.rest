@@ -31,4 +31,16 @@ AdminButtonMixin
     from django_models_extensions.contrib.admin_buttons.mixins import AdminButtonMixin, admin_button_handler
 
 
+VirtualFunctionField
+==========================================
 
+
+**example:** VirtualFunctionField_ - Extension of the classic QuerySet Manager
+
+.. _VirtualFunctionField: https://github.com/lampofearth/django-models-extensions/wiki/AdminButtonMixin/
+
+**import:**
+
+.. code:: python
+
+    from django_models_extensions.models.base import QuerysetExtension
