@@ -35,7 +35,7 @@ QuerysetExtension
 
 **example:** QuerysetExtension_ - Extension of the classic QuerySet Manager
 
-.. _QuerysetExtension: hhttps://github.com/lampofearth/django-models-extensions/wiki/QuerysetExtension/
+.. _QuerysetExtension: https://github.com/lampofearth/django-models-extensions/wiki/QuerysetExtension/
 
 **import:**
 
