@@ -23,6 +23,7 @@ Contains extended fields for Django models
 **import:**
 
 .. code:: python
+
     from django_models_extensions.contrib.admin_buttons.mixins import AdminButtonMixin, admin_button_handler
 
 
