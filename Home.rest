@@ -5,7 +5,7 @@ django-models-extensions
 Contains extended fields for Django models
 ==========================================
 
-**example:** VirtualFunctionField_
+**example:** VirtualFunctionField_ - Creates a virtual field that contains the calculated function for the fields of the current model
 
 .. _VirtualFunctionField: https://github.com/lampofearth/django-models-extensions/wiki/VirtualFunctionField/
 
@@ -14,3 +14,16 @@ Contains extended fields for Django models
 .. code:: python
 
     from django_models_extensions.models.fields import VirtualFunctionField
+
+
+**example:** AdminButtonMixin_ - Convenient creation of additional buttons in the admin panel
+
+.. _AdminButtonMixin: https://github.com/lampofearth/django-models-extensions/wiki/AdminButtonMixin/
+
+**import:**
+
+.. code:: python
+    from django_models_extensions.contrib.admin_buttons.mixins import AdminButtonMixin, admin_button_handler
+
+
+
