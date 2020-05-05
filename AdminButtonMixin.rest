@@ -108,6 +108,18 @@ A decorator that denotes button handlers. To add a new handler, it must be decor
       def back(self, request, object_id):
           return self.redirect_to_change_list(request)
 
+settings.py
+-------------------
+
+.. code:: python
+
+   INSTALLED_APPS = [
+      ...
+      'django_models_extensions.contrib.admin_buttons',
+      ...
+   ]
+
+
 model.py
 -------------------
 
