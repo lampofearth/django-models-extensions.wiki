@@ -7,7 +7,7 @@ VirtualFunctionField
 
 **example:** VirtualFunctionField_ - Creates a virtual field that contains the calculated function for the fields of the current model
 
-.. _VirtualFunctionField: https://github.com/lampofearth/django-models-extensions/wiki/VirtualFunctionField/
+.. _VirtualFunctionField:https://github.com/lampofearth/django-models-extensions/wiki/VirtualFunctionField/
 
 **import:**
 
@@ -18,7 +18,6 @@ VirtualFunctionField
 
 AdminButtonMixin
 ==========================================
-
 
 **example:** AdminButtonMixin_ - Convenient creation of additional buttons in the admin panel
 
@@ -33,7 +32,6 @@ AdminButtonMixin
 
 VirtualFunctionField
 ==========================================
-
 
 **example:** VirtualFunctionField_ - Extension of the classic QuerySet Manager
 
